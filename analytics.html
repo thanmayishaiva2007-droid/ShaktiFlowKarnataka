@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShaktiFlow | Analytics</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<aside class="sidebar">
+
+    <div class="logo">SHAKTI<span>FLOW</span></div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="prediction.html">
+        <i class="fa-solid fa-brain"></i> AI Prediction
+    </a>
+
+    <a href="routes.html">
+        <i class="fa-solid fa-route"></i> Route Monitoring
+    </a>
+
+    <a href="analytics.html" class="active">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+    </a>
+
+    <p class="sidebar-label">MANAGEMENT</p>
+
+    <a href="action-center.html">
+        <i class="fa-solid fa-bus"></i> Action Center
+    </a>
+
+    <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        Data Analytics
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+
+<header class="dashboard-header">
+
+    <div>
+        <h1>Transport Analytics</h1>
+        <p>Understand Karnataka's published ridership patterns.</p>
+    </div>
+
+    <span class="prototype-tag">ECONOMIC SURVEY 2025-26</span>
+
+</header>
+
+
+<div class="page-intro">
+
+    <span class="eyebrow">DATA INTELLIGENCE</span>
+
+    <h2>Karnataka Mobility Analysis</h2>
+
+    <p>
+        A comparison of daily ridership, corporation-level
+        performance and Shakti scheme statistics.
+    </p>
+
+</div>
+
+
+<div class="analytics-grid">
+
+
+    <div class="analytics-card">
+
+        <h3>Daily Passenger Trend</h3>
+
+        <p>Average passengers in lakh</p>
+
+        <div id="passengerChart" class="bar-chart"></div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+        <h3>Women Passenger Share</h3>
+
+        <p>Share of daily passengers</p>
+
+        <div id="womenChart" class="bar-chart"></div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+        <h3>Corporation Comparison</h3>
+
+        <p>Daily passenger averages in lakh</p>
+
+        <div id="corporationChart"></div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+        <h3>Shakti Scheme Statistics</h3>
+
+        <p>Published scheme figures</p>
+
+        <div class="metric-grid">
+
+            <div class="metric-box">
+
+                <strong>244.64 Cr</strong>
+
+                <span>Beneficiaries in 2024-25</span>
+
+            </div>
+
+            <div class="metric-box">
+
+                <strong>208.11 Cr</strong>
+
+                <span>Beneficiaries in 2025-26 up to December</span>
+
+            </div>
+
+            <div class="metric-box">
+
+                <strong>₹6,185.44 Cr</strong>
+
+                <span>Travel value in 2024-25</span>
+
+            </div>
+
+            <div class="metric-box">
+
+                <strong>₹5,845.22 Cr</strong>
+
+                <span>Travel value in 2025-26 up to December</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<section class="panel section-gap">
+
+    <h3>Corporation-wise Statistics</h3>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Corporation</th>
+                    <th>Daily Total</th>
+                    <th>Women</th>
+                    <th>Women Share</th>
+                    <th>Previous Year</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="analyticsTable"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="panel section-gap">
+
+    <h3>Understanding the Data</h3>
+
+    <p>
+        The figures show the growth and distribution of
+        passenger ridership across Karnataka's four
+        state transport corporations.
+    </p>
+
+    <br>
+
+    <p>
+        The pre-Shakti 2022-23 figure is estimated.
+        The 2025-26 statistics cover the period up to December 2025.
+        These comparisons are descriptive and should not be interpreted
+        as proof that the Shakti scheme alone caused all ridership changes.
+    </p>
+
+    <br>
+
+    <a class="data-source" href="#" id="sourceLink" target="_blank">
+        View Karnataka Economic Survey 2025-26 →
+    </a>
+
+</section>
+
+
+<footer class="dashboard-footer">
+    SHAKTIFLOW © 2026 | DATA ANALYTICS
+</footer>
+
+
+</main>
+
+
+<script src="data.js"></script>
+
+<script>
+
+document.getElementById("passengerChart").innerHTML =
+KDATA.periods.map(item => `
+
+    <div class="chart-column">
+
+        <strong>${item.total}</strong>
+
+        <div class="chart-bar"
+        style="height:${item.total / 130 * 100}%">
+        </div>
+
+        <span>${item.label}</span>
+
+    </div>
+
+`).join("");
+
+
+document.getElementById("womenChart").innerHTML =
+KDATA.periods.map(item => `
+
+    <div class="chart-column">
+
+        <strong>${item.share}%</strong>
+
+        <div class="chart-bar"
+        style="height:${item.share}%">
+        </div>
+
+        <span>${item.label}</span>
+
+    </div>
+
+`).join("");
+
+
+document.getElementById("corporationChart").innerHTML =
+KDATA.corporations.map(item => `
+
+    <div class="route-item">
+
+        <div class="route-info">
+
+            <span>${item.name}</span>
+
+            <strong>${item.passengers} L</strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+            style="width:${item.passengers / 45 * 100}%">
+            </div>
+
+        </div>
+
+    </div>
+
+`).join("");
+
+
+document.getElementById("analyticsTable").innerHTML =
+KDATA.corporations.map(item => `
+
+    <tr>
+
+        <td>${item.name}</td>
+
+        <td>${item.passengers.toFixed(2)} L</td>
+
+        <td>${item.women.toFixed(2)} L</td>
+
+        <td>${item.share}%</td>
+
+        <td>${item.previous.toFixed(2)} L</td>
+
+    </tr>
+
+`).join("");
+
+
+document.getElementById("sourceLink").href = KDATA.sourceURL;
+
+</script>
+
+</body>
+</html>

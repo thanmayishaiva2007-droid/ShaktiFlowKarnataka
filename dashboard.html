@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShaktiFlow | Mobility Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="dashboard-body">
+
+
+<aside class="sidebar">
+
+    <div class="logo">SHAKTI<span>FLOW</span></div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <a href="dashboard.html" class="active">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="prediction.html">
+        <i class="fa-solid fa-brain"></i> AI Prediction
+    </a>
+
+    <a href="routes.html">
+        <i class="fa-solid fa-route"></i> Route Monitoring
+    </a>
+
+    <a href="analytics.html">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+    </a>
+
+    <p class="sidebar-label">MANAGEMENT</p>
+
+    <a href="action-center.html">
+        <i class="fa-solid fa-bus"></i> Action Center
+    </a>
+
+    <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        Prototype Environment
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Mobility Overview</h1>
+            <p>Monitor demand. Identify risk. Optimize fleet allocation.</p>
+        </div>
+
+        <div class="header-right">
+            <span class="prototype-tag">OFFICIAL DATA SNAPSHOT</span>
+
+            <div class="profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+
+    </header>
+
+
+    <section class="welcome-section">
+
+        <div>
+            <span class="welcome-label">KARNATAKA PUBLIC MOBILITY</span>
+
+            <h2>Mobility Intelligence Overview</h2>
+
+            <p>
+                Published corporation-level passenger statistics
+                and transport indicators.
+            </p>
+        </div>
+
+        <div class="date-box">
+            Reporting period: Up to December 2025
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Daily Passengers</span>
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h2>121.14 L</h2>
+
+            <p>Four transport corporations</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Women Passengers</span>
+                <i class="fa-solid fa-person-dress"></i>
+            </div>
+
+            <h2>75.68 L</h2>
+
+            <p>Daily average</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Women Share</span>
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+
+            <h2>62%</h2>
+
+            <p>Daily passenger share</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Electric Buses</span>
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <h2>1,689</h2>
+
+            <p>Reported in operation</p>
+
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-grid">
+
+
+        <div class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Daily Ridership Trend</h3>
+                    <p>Published daily averages in lakh passengers</p>
+                </div>
+
+                <i class="fa-solid fa-chart-column panel-icon"></i>
+
+            </div>
+
+            <div id="ridershipChart" class="bar-chart"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Corporation Distribution</h3>
+                    <p>Daily passengers in lakh</p>
+                </div>
+
+                <i class="fa-solid fa-bus panel-icon"></i>
+
+            </div>
+
+            <div id="corporationBars"></div>
+
+        </div>
+
+
+    </section>
+
+
+    <section class="panel table-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>Corporation Passenger Overview</h3>
+                <p>Daily average passenger statistics</p>
+            </div>
+
+            <a href="analytics.html" class="view-all">
+                Detailed Analytics →
+            </a>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Corporation</th>
+                        <th>Daily Passengers</th>
+                        <th>Women Passengers</th>
+                        <th>Women Share</th>
+                        <th>Previous Year</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="corporationTable"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <p class="data-note">
+            These are published corporation-level averages, not live
+            route-level passenger counts or occupancy measurements.
+        </p>
+
+    </section>
+
+
+    <footer class="dashboard-footer">
+        SHAKTIFLOW © 2026 | AI-POWERED PUBLIC MOBILITY
+    </footer>
+
+</main>
+
+
+<script src="data.js"></script>
+
+<script>
+
+document.getElementById("ridershipChart").innerHTML =
+KDATA.periods.map(item => `
+
+    <div class="chart-column">
+
+        <strong>${item.total}</strong>
+
+        <div class="chart-bar"
+        style="height:${item.total / 130 * 100}%">
+        </div>
+
+        <span>${item.label}</span>
+
+    </div>
+
+`).join("");
+
+
+document.getElementById("corporationBars").innerHTML =
+KDATA.corporations.map(item => `
+
+    <div class="route-item">
+
+        <div class="route-info">
+
+            <span>${item.name}</span>
+
+            <span>${item.passengers} L</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+            style="width:${item.passengers / 45 * 100}%">
+            </div>
+
+        </div>
+
+    </div>
+
+`).join("");
+
+
+document.getElementById("corporationTable").innerHTML =
+KDATA.corporations.map(item => `
+
+    <tr>
+
+        <td>${item.name}</td>
+
+        <td>${item.passengers.toFixed(2)} L</td>
+
+        <td>${item.women.toFixed(2)} L</td>
+
+        <td>${item.share}%</td>
+
+        <td>${item.previous.toFixed(2)} L</td>
+
+    </tr>
+
+`).join("");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShaktiFlow | Action Center</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<aside class="sidebar">
+
+    <div class="logo">SHAKTI<span>FLOW</span></div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="prediction.html">
+        <i class="fa-solid fa-brain"></i> AI Prediction
+    </a>
+
+    <a href="routes.html">
+        <i class="fa-solid fa-route"></i> Route Monitoring
+    </a>
+
+    <a href="analytics.html">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+    </a>
+
+    <p class="sidebar-label">MANAGEMENT</p>
+
+    <a href="action-center.html" class="active">
+        <i class="fa-solid fa-bus"></i> Action Center
+    </a>
+
+    <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        Planning Environment
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+
+<header class="dashboard-header">
+
+    <div>
+
+        <h1>Fleet Allocation Action Center</h1>
+
+        <p>
+            A structured workflow for intelligent
+            public transport planning.
+        </p>
+
+    </div>
+
+    <span class="prototype-tag">DECISION SUPPORT</span>
+
+</header>
+
+
+<div class="page-intro">
+
+    <span class="eyebrow">OPTIMIZATION ENGINE</span>
+
+    <h2>From demand prediction to action</h2>
+
+    <p>
+        ShaktiFlow is designed to help transport authorities
+        decide where limited fleet capacity can create
+        the greatest operational benefit.
+    </p>
+
+</div>
+
+
+<div class="action-card">
+
+    <h3>
+        <i class="fa-solid fa-database"></i>
+        Step 01 · Collect transport data
+    </h3>
+
+    <p>
+        Gather historical ridership, passenger boarding and
+        alighting counts, route details, vehicle capacity,
+        schedules and contextual information.
+    </p>
+
+    <div class="action-meta">
+        <span>Historical demand</span>
+        <span>Route information</span>
+        <span>Vehicle capacity</span>
+    </div>
+
+</div>
+
+
+<div class="action-card">
+
+    <h3>
+        <i class="fa-solid fa-brain"></i>
+        Step 02 · Forecast demand
+    </h3>
+
+    <p>
+        A validated forecasting model can estimate passenger
+        demand for each route and time window.
+    </p>
+
+    <div class="action-meta">
+        <span>Time patterns</span>
+        <span>Traffic</span>
+        <span>Weather</span>
+        <span>Events</span>
+    </div>
+
+</div>
+
+
+<div class="action-card">
+
+    <h3>
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Step 03 · Identify overcrowding risk
+    </h3>
+
+    <p>
+        Compare predicted passenger demand with actual
+        vehicle capacity to estimate occupancy and
+        identify routes requiring attention.
+    </p>
+
+    <div class="action-meta">
+        <span>Occupancy estimation</span>
+        <span>Capacity comparison</span>
+        <span>Risk prioritization</span>
+    </div>
+
+</div>
+
+
+<div class="action-card">
+
+    <h3>
+        <i class="fa-solid fa-bus"></i>
+        Step 04 · Optimize fleet allocation
+    </h3>
+
+    <p>
+        Compare route priorities with the number of buses
+        available, crew availability, turnaround time and
+        route coverage requirements.
+    </p>
+
+    <div class="action-meta">
+        <span>Available buses</span>
+        <span>Operational constraints</span>
+        <span>Travel time</span>
+    </div>
+
+</div>
+
+
+<div class="action-card">
+
+    <h3>
+        <i class="fa-solid fa-clipboard-check"></i>
+        Step 05 · Operator recommendation
+    </h3>
+
+    <p>
+        Present the suggested allocation to the transport
+        authority for review and approval. The prototype
+        does not directly control or dispatch buses.
+    </p>
+
+    <div class="action-meta">
+        <span>Priority ranking</span>
+        <span>Recommendation</span>
+        <span>Human approval</span>
+    </div>
+
+</div>
+
+
+<section class="panel section-gap">
+
+    <h3>Current Data Availability</h3>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Data Requirement</th>
+                    <th>Current Status</th>
+                    <th>Purpose</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Corporation-level ridership</td>
+                    <td><span class="badge low">Available</span></td>
+                    <td>Statewide analysis</td>
+                </tr>
+
+                <tr>
+                    <td>Women passenger statistics</td>
+                    <td><span class="badge low">Available</span></td>
+                    <td>Passenger distribution</td>
+                </tr>
+
+                <tr>
+                    <td>Route-level boarding counts</td>
+                    <td><span class="badge medium">Required</span></td>
+                    <td>Route forecasting</td>
+                </tr>
+
+                <tr>
+                    <td>Live vehicle GPS</td>
+                    <td><span class="badge medium">Required</span></td>
+                    <td>Live monitoring</td>
+                </tr>
+
+                <tr>
+                    <td>Available spare buses</td>
+                    <td><span class="badge medium">Required</span></td>
+                    <td>Fleet optimization</td>
+                </tr>
+
+                <tr>
+                    <td>Vehicle capacity</td>
+                    <td><span class="badge medium">Required</span></td>
+                    <td>Occupancy calculation</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<footer class="dashboard-footer">
+    SHAKTIFLOW © 2026 | ACTION CENTER
+</footer>
+
+
+</main>
+
+</body>
+</html>

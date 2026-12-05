@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShaktiFlow | AI Bus Prediction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">SHAKTI<span>FLOW</span></div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="dashboard.html" class="side-link">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="prediction.html" class="side-link active">
+            <i class="fa-solid fa-brain"></i> AI Prediction
+        </a>
+
+        <a href="routes.html" class="side-link">
+            <i class="fa-solid fa-route"></i> Route Monitoring
+        </a>
+
+        <a href="analytics.html" class="side-link">
+            <i class="fa-solid fa-chart-line"></i> Analytics
+        </a>
+
+        <p class="sidebar-label">MANAGEMENT</p>
+
+        <a href="action-center.html" class="side-link">
+            <i class="fa-solid fa-bus"></i> Action Center
+        </a>
+
+        <a href="index.html" class="side-link">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            Prototype Environment
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>AI Bus Prediction</h1>
+                <p>Find your bus. Predict crowding. Plan your journey.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="prototype-tag">AI PREDICTION</span>
+
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="prediction-intro">
+
+            <span class="welcome-label">
+                SMART PASSENGER JOURNEY PLANNER
+            </span>
+
+            <h2>Where do you want to travel?</h2>
+
+            <p>
+                Enter your journey details. ShaktiFlow will identify
+                buses scheduled around your preferred time and estimate
+                their passenger demand.
+            </p>
+
+        </section>
+
+        <!-- PREDICTION CONTAINER -->
+        <section class="prediction-container">
+
+            <!-- LEFT PANEL: USER INPUT -->
+            <div class="panel prediction-form">
+
+                <h2>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Journey Details
+                </h2>
+
+                <form id="journeyForm">
+
+                    <div class="form-group">
+                        <label for="from">Starting Location</label>
+
+                        <select id="from" required>
+                            <option value="">Select starting location</option>
+                            <option value="Mysuru">Mysuru</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Mandya">Mandya</option>
+                            <option value="Tumakuru">Tumakuru</option>
+                            <option value="Hassan">Hassan</option>
+                            <option value="Mangaluru">Mangaluru</option>
+                            <option value="Hubballi">Hubballi</option>
+                            <option value="Belagavi">Belagavi</option>
+                            <option value="Shivamogga">Shivamogga</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="to">Destination</label>
+
+                        <select id="to" required>
+                            <option value="">Select destination</option>
+                            <option value="Mysuru">Mysuru</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Mandya">Mandya</option>
+                            <option value="Tumakuru">Tumakuru</option>
+                            <option value="Hassan">Hassan</option>
+                            <option value="Mangaluru">Mangaluru</option>
+                            <option value="Hubballi">Hubballi</option>
+                            <option value="Belagavi">Belagavi</option>
+                            <option value="Shivamogga">Shivamogga</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date</label>
+                        <input type="date" id="travelDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travelTime">Preferred Departure Time</label>
+                        <input type="time" id="travelTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preference">Travel Preference</label>
+
+                        <select id="preference" required>
+                            <option value="any">Any available bus</option>
+                            <option value="less">Prefer less crowded buses</option>
+                            <option value="early">Prefer earlier departure</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="forecast-button">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Find My Bus
+                    </button>
+
+                    <p class="form-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Prototype timetable and simulated fleet IDs.
+                        Not live bus tracking.
+                    </p>
+
+                </form>
+            </div>
+
+            <!-- RIGHT PANEL: RESULTS -->
+            <div class="panel prediction-result" id="predictionResult">
+
+                <h2>
+                    <i class="fa-solid fa-bus"></i>
+                    Your Bus Prediction
+                </h2>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-prediction" id="emptyState">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-bus-simple"></i>
+                    </div>
+
+                    <h3>Waiting for your journey details</h3>
+
+                    <p>
+                        Enter your starting point, destination and
+                        preferred departure time to discover buses
+                        scheduled around your journey.
+                    </p>
+
+                </div>
+
+                <!-- RESULTS -->
+                <div id="resultContent" hidden>
+
+                    <div class="result-route">
+                        <span id="resultFrom"></span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span id="resultTo"></span>
+                    </div>
+
+                    <div class="journey-date-display">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="resultDate"></span>
+                    </div>
+
+                    <!-- RECOMMENDED BUS -->
+                    <div class="recommended-bus">
+
+                        <div class="recommended-label">
+                            <i class="fa-solid fa-star"></i>
+                            SHAKTIFLOW RECOMMENDED BUS
+                        </div>
+
+                        <div class="recommended-bus-main">
+                            <div>
+                                <p>BUS FLEET ID</p>
+                                <h2 id="recommendedBusNumber">
+                                    SF-MYS-401-01
+                                </h2>
+                            </div>
+
+                            <span class="recommended-badge">
+                                BEST MATCH
+                            </span>
+                        </div>
+
+                        <div class="recommended-details">
+
+                            <div>
+                                <span>Scheduled at boarding point</span>
+                                <strong id="recommendedArrival">8:25 AM</strong>
+                            </div>
+
+                            <div>
+                                <span>Predicted occupancy</span>
+                                <strong id="recommendedOccupancy">45%</strong>
+                            </div>
+
+                            <div>
+                                <span>Crowd level</span>
+                                <strong id="recommendedCrowd">Low</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RECOMMENDATION -->
+                    <div class="recommendation-card">
+                        <h4>
+                            <i class="fa-solid fa-lightbulb"></i>
+                            AI Journey Recommendation
+                        </h4>
+
+                        <p id="recommendationText"></p>
+                    </div>
+
+                    <!-- OTHER BUSES -->
+                    <h3 class="comparison-heading">
+                        <i class="fa-solid fa-bus"></i>
+                        Other Upcoming Buses
+                    </h3>
+
+                    <p class="comparison-description">
+                        Compare scheduled buses and their predicted
+                        passenger demand.
+                    </p>
+
+                    <div id="busList" class="bus-list"></div>
+
+                    <!-- TIME COMPARISON -->
+                    <h3 class="comparison-heading">
+                        <i class="fa-solid fa-clock"></i>
+                        Demand at Different Times
+                    </h3>
+
+                    <div id="timeComparison" class="time-comparison"></div>
+
+                    <!-- DISCLAIMER -->
+                    <div class="prediction-disclaimer">
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <span>
+                            Bus IDs, schedules and occupancy values are
+                            simulated for this prototype. Actual arrival
+                            information requires transport operator
+                            schedules and live GPS integration.
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- WHAT-IF SIMULATION -->
+        <section class="simulation-section">
+
+            <div class="simulation-heading">
+                <span class="simulation-tag">AI POWERED TOOL</span>
+                <h2>What-if Simulation</h2>
+                <p>
+                    Simulate changing transport conditions and explore
+                    smarter bus allocation decisions.
+                </p>
+            </div>
+
+            <div class="simulation-card">
+
+                <div class="simulation-inputs">
+
+                    <div class="simulation-field">
+                        <label for="demandIncrease">
+                            Passenger Demand Increase (%)
+                        </label>
+                        <input type="number" id="demandIncrease"
+                            value="30" min="0" max="200">
+                        <small>Expected increase in passenger demand</small>
+                    </div>
+
+                    <div class="simulation-field">
+                        <label for="availableBuses">
+                            Currently Available Buses
+                        </label>
+                        <input type="number" id="availableBuses"
+                            value="10" min="1">
+                        <small>Total buses currently available</small>
+                    </div>
+
+                    <div class="simulation-field">
+                        <label for="unavailableBuses">
+                            Unavailable Buses
+                        </label>
+                        <input type="number" id="unavailableBuses"
+                            value="2" min="0">
+                        <small>
+                            Buses unavailable due to maintenance or disruption
+                        </small>
+                    </div>
+
+                    <div class="simulation-field">
+                        <label for="routeCapacity">
+                            Passenger Capacity per Bus
+                        </label>
+                        <input type="number" id="routeCapacity"
+                            value="50" min="1">
+                        <small>Illustrative passenger capacity per bus</small>
+                    </div>
+
+                </div>
+
+                <button class="simulate-btn" onclick="runSimulation()">
+                    Run AI Simulation →
+                </button>
+
+                <div id="simulationResult"
+                    class="simulation-result" style="display:none;">
+
+                    <h3>Simulation Results</h3>
+
+                    <div class="simulation-results-grid">
+
+                        <div class="simulation-stat">
+                            <span>Projected Demand</span>
+                            <h2 id="projectedDemand">0</h2>
+                        </div>
+
+                        <div class="simulation-stat">
+                            <span>Available Buses</span>
+                            <h2 id="remainingBuses">0</h2>
+                        </div>
+
+                        <div class="simulation-stat">
+                            <span>Recommended Buses</span>
+                            <h2 id="recommendedBuses">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="simulation-insight">
+                        <h4>AI Allocation Insight</h4>
+                        <p id="simulationMessage"></p>
+                    </div>
+
+                    <span id="simulationStatus"
+                        class="simulation-status"></span>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="prediction.js"></script>
+    <script src="simulation.js"></script>
+
+</body>
+</html>

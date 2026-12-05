@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShaktiFlow | Route Monitoring</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<aside class="sidebar">
+
+    <div class="logo">SHAKTI<span>FLOW</span></div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="prediction.html">
+        <i class="fa-solid fa-brain"></i> AI Prediction
+    </a>
+
+    <a href="routes.html" class="active">
+        <i class="fa-solid fa-route"></i> Route Monitoring
+    </a>
+
+    <a href="analytics.html">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+    </a>
+
+    <p class="sidebar-label">MANAGEMENT</p>
+
+    <a href="action-center.html">
+        <i class="fa-solid fa-bus"></i> Action Center
+    </a>
+
+    <a href="index.html">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        Monitoring Overview
+    </div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+
+<header class="dashboard-header">
+
+    <div>
+
+        <h1>Transport Network Monitoring</h1>
+
+        <p>
+            Corporation-level mobility overview
+            and route-data requirements.
+        </p>
+
+    </div>
+
+    <span class="prototype-tag">NO LIVE GPS CONNECTED</span>
+
+</header>
+
+
+<div class="page-intro">
+
+    <span class="eyebrow">NETWORK OVERVIEW</span>
+
+    <h2>Karnataka Transport Corporations</h2>
+
+    <p>
+        Review published daily ridership statistics
+        across the four state transport corporations.
+    </p>
+
+</div>
+
+
+<div class="routes-grid" id="routeCards"></div>
+
+
+<section class="panel section-gap">
+
+    <h3>What is required for actual route monitoring?</h3>
+
+    <p>
+        Corporation-level daily passenger averages cannot reveal
+        the passenger load of an individual route. A real-time
+        route monitoring system needs additional operational data.
+    </p>
+
+    <br>
+
+    <div class="metric-grid">
+
+        <div class="metric-box">
+            <strong>01</strong>
+            <span>Route and stop identifiers</span>
+        </div>
+
+        <div class="metric-box">
+            <strong>02</strong>
+            <span>Time-stamped boarding and alighting counts</span>
+        </div>
+
+        <div class="metric-box">
+            <strong>03</strong>
+            <span>Vehicle capacity and occupancy</span>
+        </div>
+
+        <div class="metric-box">
+            <strong>04</strong>
+            <span>GPS and actual trip records</span>
+        </div>
+
+        <div class="metric-box">
+            <strong>05</strong>
+            <span>Spare fleet and crew availability</span>
+        </div>
+
+        <div class="metric-box">
+            <strong>06</strong>
+            <span>Traffic, weather and event information</span>
+        </div>
+
+    </div>
+
+    <div class="notice">
+
+        ShaktiFlow currently displays verified corporation-level
+        data. Individual route occupancy and live vehicle locations
+        will become available only after the relevant data feeds
+        are integrated.
+
+    </div>
+
+</section>
+
+
+<footer class="dashboard-footer">
+    SHAKTIFLOW © 2026 | NETWORK MONITORING
+</footer>
+
+
+</main>
+
+
+<script src="data.js"></script>
+
+<script>
+
+document.getElementById("routeCards").innerHTML =
+KDATA.corporations.map(item => `
+
+    <div class="route-card">
+
+        <span class="eyebrow">${item.region}</span>
+
+        <h3>${item.name}</h3>
+
+        <div class="route-number">
+            ${item.passengers.toFixed(2)} L
+        </div>
+
+        <p>Average daily passengers</p>
+
+        <br>
+
+        <div class="route-info">
+            <span>Women passengers</span>
+            <strong>${item.women.toFixed(2)} L</strong>
+        </div>
+
+        <div class="route-info">
+            <span>Women passenger share</span>
+            <strong>${item.share}%</strong>
+        </div>
+
+        <div class="route-info">
+            <span>Previous year</span>
+            <strong>${item.previous.toFixed(2)} L</strong>
+        </div>
+
+        <div class="notice">
+            Corporation-level published data.
+            No live route occupancy available.
+        </div>
+
+    </div>
+
+`).join("");
+
+</script>
+
+</body>
+</html>
